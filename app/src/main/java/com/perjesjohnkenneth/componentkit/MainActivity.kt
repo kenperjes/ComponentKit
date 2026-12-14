@@ -15,23 +15,19 @@ import androidx.compose.runtime.setValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import com.perjesjohnkenneth.componentkit.ui.theme.AppTheme
+import com.perjesjohnkenneth.componentkit.ui.showcase.ComponentShowcaseScreen
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContent {
-            var useDynamic by rememberSaveable {
-                mutableStateOf(true)
-            }
-            AppTheme (dynamicColor = useDynamic) {
-                Surface {
-                    Text(
-                        text = "Component Kit",
-                        style = MaterialTheme.typography.headlineMedium,
-                        color = MaterialTheme.colorScheme.primary
-                    )
-                }
+            var useDynamic by rememberSaveable { mutableStateOf(true) }
+            AppTheme(dynamicColor = useDynamic) {
+                ComponentShowcaseScreen(
+                    useDynamic = useDynamic,
+                    onDynamicChange = { useDynamic = it }
+                )
             }
         }
     }
