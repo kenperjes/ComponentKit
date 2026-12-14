@@ -25,6 +25,7 @@ import com.perjesjohnkenneth.componentkit.ui.components.KitCard
 import com.perjesjohnkenneth.componentkit.ui.components.KitTextField
 import com.perjesjohnkenneth.componentkit.ui.components.Status
 import com.perjesjohnkenneth.componentkit.ui.components.StatusChip
+import com.perjesjohnkenneth.componentkit.ui.components.KitSearchBar
 
 @Composable
 fun ComponentShowcaseScreen(
@@ -32,6 +33,7 @@ fun ComponentShowcaseScreen(
     onDynamicChange: (Boolean) -> Unit,
     modifier: Modifier = Modifier
 ) {
+    var searchQuery by rememberSaveable { mutableStateOf("") }
     var name by rememberSaveable { mutableStateOf("") }
     var expanded by rememberSaveable { mutableStateOf(false) }
     var status by rememberSaveable { mutableStateOf(Status.Pending) }
@@ -55,6 +57,16 @@ fun ComponentShowcaseScreen(
                     enabled = dynamicSupported
                 )
             }
+
+            Text(
+                text = "Search Bar",
+                style = MaterialTheme.typography.titleMedium
+            )
+
+            KitSearchBar(
+                value = searchQuery,
+                onValueChange = { searchQuery = it }
+            )
 
             KitTextField(
                 value = name,

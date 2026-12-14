@@ -107,3 +107,19 @@ private fun KitCardPreview() {
         }
     }
 }
+
+@ThemePreviews
+@Composable
+private fun KitSearchBarPreview() {
+    AppTheme(dynamicColor = false) {
+        Surface {
+            Column(
+                modifier = Modifier.padding(16.dp),
+                verticalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                KitSearchBar(value = "", onValueChange = {})
+                KitSearchBar(value = "StatusChip", onValueChange = {})
+            }
+        }
+    }
+}
